@@ -119,15 +119,6 @@ func convertMessages(messages []*Message) [][]byte {
 	return [][]byte{rawBytes}
 }
 
-func isOverFlow(messages []*Message) bool {
-	wholeLen := 0
-	for _, msg := range messages {
-		wholeLen += len([]rune(msg.Delta))
-	}
-
-	return wholeLen > maxWholeMessageLength
-}
-
 func sendMessageToGateway(client *http.Client, address string, request gateway.SendParameters) (*plugin.PayloadMessage, error) {
 	rawParameters, err := json.Marshal(request)
 	if err != nil {

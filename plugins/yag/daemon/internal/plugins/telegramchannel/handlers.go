@@ -36,6 +36,8 @@ func (p *TelegramChannelPlugin) handleUpdate(ctx context.Context, b *bot.Bot, up
 	p.chatID = update.Message.Chat.ID
 	p.mu.Unlock()
 
+	saveChatIDToCache(p.gatewayClient, p.gatewayAddress, update.Message.Chat.ID)
+
 	text := strings.TrimSpace(update.Message.Text)
 	if text == "" {
 		return
@@ -111,6 +113,8 @@ func (p *TelegramChannelPlugin) replyNew(ctx context.Context, b *bot.Bot, chatID
 	p.mu.Lock()
 	p.activeSession = request.Name
 	p.mu.Unlock()
+
+	saveSession(p.gatewayClient, p.gatewayAddress, request.Name)
 
 	p.reply(ctx, b, chatID, fmt.Sprintf("session %s created and active", request.Name))
 }
@@ -273,6 +277,8 @@ func (p *TelegramChannelPlugin) handlePick(ctx context.Context, b *bot.Bot, quer
 	p.mu.Lock()
 	p.activeSession = name
 	p.mu.Unlock()
+
+	saveSession(p.gatewayClient, p.gatewayAddress, name)
 
 	p.editPickMessage(ctx, b, query, "active: "+name)
 }

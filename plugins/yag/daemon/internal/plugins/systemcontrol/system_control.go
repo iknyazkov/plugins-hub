@@ -33,17 +33,9 @@ const (
 	killTimeout      = 5 * time.Second
 )
 
-type request struct {
-	Action string `json:"action"`
-}
-
 type config struct {
 	TelegramBotToken string `json:"telegram_bot_token"`
 	SocksProxy       string `json:"socks_proxy"`
-}
-
-type state struct {
-	Version string `json:"version"`
 }
 
 type SystemControlPlugin struct {
@@ -90,7 +82,8 @@ func (p *SystemControlPlugin) OnAttach() error {
 		return err
 	}
 
-	return writeState(dir, state{Version: p.version})
+	saved.Version = p.version
+	return writeState(dir, saved)
 }
 
 func (p *SystemControlPlugin) OnGatewayStart(ctx context.Context) error {
@@ -119,26 +112,38 @@ func (p *SystemControlPlugin) Tick(parameters plugin.TickParameters) error {
 }
 
 func (p *SystemControlPlugin) SendMessage(payload plugin.PayloadMessage) (*plugin.PayloadMessage, error) {
-	request := new(request)
+	request := new(RequestInput)
 	err := json.Unmarshal(payload.Message, request)
 	if err != nil {
 		return nil, fmt.Errorf("invalid system-control payload: %w", err)
 	}
 
-	switch request.Action {
-	case "config":
+	switch request.Request {
+	case ConfigRequest:
 		return p.serveConfig()
-	case "version":
+	case VersionRequest:
 		rawBytes, err := json.Marshal(map[string]string{"version": p.version})
 		if err != nil {
 			return nil, err
 		}
 
 		return &plugin.PayloadMessage{Message: rawBytes}, nil
-	case "reboot":
+	case RebootRequest:
 		return nil, p.spawnSuccessor()
+	case StateRequest:
+		return serveState()
+	case SaveChatIDRequest:
+		cfgDir := getConfigDir()
+		state := readState(cfgDir)
+		state.TgChatID = request.ChatID
+		return nil, writeState(cfgDir, state)
+	case SaveLastInteractedPanel:
+		cfgDir := getConfigDir()
+		state := readState(cfgDir)
+		state.LastInteractedPanel = request.LastInteractedPanel
+		return nil, writeState(cfgDir, state)
 	default:
-		return nil, fmt.Errorf("unknown action %q", request.Action)
+		return nil, fmt.Errorf("unknown action %q", request.Request)
 	}
 }
 
@@ -206,20 +211,6 @@ func readPid(dir string) int {
 	return pid
 }
 
-func readState(dir string) state {
-	rawBytes, err := os.ReadFile(filepath.Join(dir, stateFileName))
-	if err != nil {
-		return state{}
-	}
-
-	saved := new(state)
-	if json.Unmarshal(rawBytes, saved) != nil {
-		return state{}
-	}
-
-	return *saved
-}
-
 func writePid(dir string, pid int) error {
 	if err := os.WriteFile(filepath.Join(dir, pidFileName), []byte(strconv.Itoa(pid)), 0o644); err != nil {
 		return fmt.Errorf("failed to write %s: %w", pidFileName, err)
@@ -228,17 +219,14 @@ func writePid(dir string, pid int) error {
 	return nil
 }
 
-func writeState(dir string, saved state) error {
-	rawBytes, err := json.Marshal(saved)
+func serveState() (*plugin.PayloadMessage, error) {
+	state := readState(getConfigDir())
+	rawBytes, err := json.Marshal(state)
 	if err != nil {
-		return err
+		return nil, err
 	}
 
-	if err := os.WriteFile(filepath.Join(dir, stateFileName), rawBytes, 0o644); err != nil {
-		return fmt.Errorf("failed to write %s: %w", stateFileName, err)
-	}
-
-	return nil
+	return &plugin.PayloadMessage{Message: rawBytes}, nil
 }
 
 func readEnvFile() (map[string]string, error) {

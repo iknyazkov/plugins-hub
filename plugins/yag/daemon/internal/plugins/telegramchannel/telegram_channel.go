@@ -1,10 +1,12 @@
 package telegramchannel
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 	"log"
 	"net/http"
 	"net/url"
@@ -16,6 +18,7 @@ import (
 	"github.com/go-telegram/bot/models"
 
 	telegramify "github.com/barbashov/telegramify-markdown-go"
+	"github.com/iknyazkov/yag/pkg/gateway"
 	"github.com/iknyazkov/yag/pkg/plugin"
 )
 
@@ -62,7 +65,11 @@ func (p *TelegramChannelPlugin) OnAttach() error {
 }
 
 func (p *TelegramChannelPlugin) OnGatewayStart(ctx context.Context) error {
-	answer, err := p.requestGateway(systemControlName, tmuxRequest{Action: "config"})
+	request := gateway.SendParameters{
+		Name:    systemControlName,
+		Payload: RequestInput{Request: ConfigRequest}.PayloadMessage(),
+	}
+	answer, err := sendMessageToGateway(p.gatewayClient, p.gatewayAddress, request)
 	if err != nil {
 		return fmt.Errorf("failed to request config from %s: %w", systemControlName, err)
 	}
@@ -75,6 +82,8 @@ func (p *TelegramChannelPlugin) OnGatewayStart(ctx context.Context) error {
 	if settings.TelegramBotToken == "" {
 		return errors.New("TELEGRAM_BOT_TOKEN is empty in ~/.config/yag/.env, telegram bot is not started")
 	}
+
+	p.activeSession = getLastActiveSession(p.gatewayClient, p.gatewayAddress)
 
 	instance, err := p.buildBot(settings)
 	if err != nil {
@@ -150,7 +159,11 @@ func (p *TelegramChannelPlugin) SendMessage(payload plugin.PayloadMessage) (*plu
 	}
 
 	if chatID == 0 {
-		return nil, errors.New("no incoming chat yet, nobody has written to the bot")
+		var err error
+		chatID, err = getChatIDFromCache(p.gatewayClient, p.gatewayAddress)
+		if err != nil {
+			return nil, fmt.Errorf("no incoming chat yet, nobody has written to the bot. %w", err)
+		}
 	}
 
 	var message struct {
@@ -173,4 +186,93 @@ func (p *TelegramChannelPlugin) SendMessage(payload plugin.PayloadMessage) (*plu
 	}
 
 	return nil, err
+}
+
+// Private methods
+
+func getChatIDFromCache(client *http.Client, address string) (int64, error) {
+	request := gateway.SendParameters{
+		Name:    systemControlName,
+		Payload: RequestInput{Request: StateRequest}.PayloadMessage(),
+	}
+	answer, err := sendMessageToGateway(client, address, request)
+	if err != nil {
+		return 0, err
+	}
+
+	var state struct {
+		ChatID int64 `json:"tg_chat_id"`
+	}
+
+	json.Unmarshal(answer.Message, &state)
+	if state.ChatID == 0 {
+		return 0, errors.New("chat id was not found")
+	}
+
+	return state.ChatID, nil
+}
+
+func saveChatIDToCache(client *http.Client, address string, chatID int64) error {
+	request := gateway.SendParameters{
+		Name:    systemControlName,
+		Payload: RequestInput{Request: SaveChatIDRequest, ChatID: chatID}.PayloadMessage(),
+	}
+	_, err := sendMessageToGateway(client, address, request)
+	return err
+}
+
+func getLastActiveSession(client *http.Client, address string) string {
+	request := gateway.SendParameters{
+		Name:    systemControlName,
+		Payload: RequestInput{Request: StateRequest}.PayloadMessage(),
+	}
+	answer, err := sendMessageToGateway(client, address, request)
+	if err != nil {
+		return ""
+	}
+
+	var state struct {
+		LastActiveSession string `json:"last_interacted_panel"`
+	}
+
+	json.Unmarshal(answer.Message, &state)
+	return state.LastActiveSession
+}
+
+func saveSession(client *http.Client, address string, session string) error {
+	request := gateway.SendParameters{
+		Name:    systemControlName,
+		Payload: RequestInput{Request: SaveLastInteractedPanel, LastInteractedPanel: session}.PayloadMessage(),
+	}
+	_, err := sendMessageToGateway(client, address, request)
+	return err
+}
+
+func sendMessageToGateway(client *http.Client, address string, request gateway.SendParameters) (*plugin.PayloadMessage, error) {
+	rawParameters, err := json.Marshal(request)
+	if err != nil {
+		return nil, err
+	}
+
+	response, err := client.Post(address, "application/json", bytes.NewReader(rawParameters))
+	if err != nil {
+		return nil, fmt.Errorf("gateway request failed: %w", err)
+	}
+	defer response.Body.Close()
+
+	body, err := io.ReadAll(response.Body)
+	if err != nil {
+		return nil, fmt.Errorf("failed to read gateway response: %w", err)
+	}
+
+	if response.StatusCode >= http.StatusBadRequest {
+		return nil, fmt.Errorf("gateway %s failed with status %d: %s", request.Name, response.StatusCode, body)
+	}
+
+	answer := new(plugin.PayloadMessage)
+	if err := json.Unmarshal(body, answer); err != nil {
+		return nil, fmt.Errorf("failed to decode gateway response: %w", err)
+	}
+
+	return answer, nil
 }
