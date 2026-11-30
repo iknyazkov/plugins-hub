@@ -8,6 +8,7 @@ import (
 	"io"
 	"log"
 	"net/http"
+	"strings"
 	"time"
 
 	"github.com/iknyazkov/yag/pkg/gateway"
@@ -16,7 +17,6 @@ import (
 
 const (
 	maxWholeMessageLength = 4096
-	maxBufferSize         = 3
 )
 
 type ChannelPlugin struct {
@@ -97,7 +97,8 @@ func convertMessages(messages []*Message) [][]byte {
 	finalMessage := &Text{}
 	for _, msg := range messages {
 		finalMessage.ID = msg.MessageID
-		finalMessage.Content += msg.Delta
+		finalMessage.Content += formatContent(msg.Delta, msg.ToolName, msg.ToolInput)
+		finalMessage.IsPermissionRequest = msg.HookEventName == PermissionRequestEvent
 	}
 
 	if len([]rune(finalMessage.Content)) > maxWholeMessageLength {
@@ -117,6 +118,25 @@ func convertMessages(messages []*Message) [][]byte {
 
 	rawBytes, _ := json.Marshal(*finalMessage)
 	return [][]byte{rawBytes}
+}
+
+func formatContent(delta string, toolName string, toolObject json.RawMessage) string {
+	var stringBuilder strings.Builder
+	if delta != "" {
+		stringBuilder.WriteString(delta)
+	}
+
+	stringBuilder.WriteString("\n")
+	if toolName != "" {
+		stringBuilder.WriteString(toolName)
+	}
+
+	stringBuilder.WriteString("\n")
+	if len(toolObject) != 0 {
+		stringBuilder.Write(toolObject)
+	}
+
+	return stringBuilder.String()
 }
 
 func sendMessageToGateway(client *http.Client, address string, request gateway.SendParameters) (*plugin.PayloadMessage, error) {

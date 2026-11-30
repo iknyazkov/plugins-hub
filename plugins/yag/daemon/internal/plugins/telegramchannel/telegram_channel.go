@@ -29,6 +29,13 @@ const (
 	pollTimeout = time.Minute
 
 	systemControlName = "system-control"
+
+	requestPermission = "requestPermissions"
+)
+
+var (
+	requestPermissionsDeny  = requestPermission + "_denied"
+	requestPermissionsAllow = requestPermission + "_allow"
 )
 
 type config struct {
@@ -45,14 +52,17 @@ type TelegramChannelPlugin struct {
 	chatID        int64
 	activeSession string
 
+	callbackProcessor *CallbackProcessor
+
 	logger *log.Logger
 }
 
 func NewTelegramChannelPlugin(gatewayAddress string) *TelegramChannelPlugin {
 	return &TelegramChannelPlugin{
-		gatewayAddress: gatewayAddress,
-		gatewayClient:  newGatewayClient(),
-		activeSession:  defaultSession,
+		gatewayAddress:    gatewayAddress,
+		gatewayClient:     newGatewayClient(),
+		activeSession:     defaultSession,
+		callbackProcessor: NewCallbackProcessor(),
 	}
 }
 
@@ -151,7 +161,7 @@ func (p *TelegramChannelPlugin) Tick(parameters plugin.TickParameters) error {
 
 func (p *TelegramChannelPlugin) SendMessage(payload plugin.PayloadMessage) (*plugin.PayloadMessage, error) {
 	p.mu.Lock()
-	instance, chatID := p.bot, p.chatID
+	instance, chatID, session := p.bot, p.chatID, p.activeSession
 	p.mu.Unlock()
 
 	if instance == nil {
@@ -167,8 +177,9 @@ func (p *TelegramChannelPlugin) SendMessage(payload plugin.PayloadMessage) (*plu
 	}
 
 	var message struct {
-		ID      string `json:"id"`
-		Content string `json:"text"`
+		ID                  string `json:"id"`
+		IsPermissionRequest bool   `json:"is_permission_request"`
+		Content             string `json:"text"`
 	}
 
 	err := json.Unmarshal(payload.Message, &message)
@@ -177,12 +188,51 @@ func (p *TelegramChannelPlugin) SendMessage(payload plugin.PayloadMessage) (*plu
 	}
 
 	chunks := telegramify.RenderChunks(message.Content, telegramify.DefaultMaxLength)
-	for _, chunk := range chunks {
-		_, err = instance.SendMessage(context.Background(), &bot.SendMessageParams{
+	for index, chunk := range chunks {
+		params := &bot.SendMessageParams{
 			ChatID:    chatID,
 			Text:      chunk.MarkdownV2,
 			ParseMode: models.ParseModeMarkdown,
-		})
+		}
+
+		if index == len(chunks)-1 && message.IsPermissionRequest {
+			params.ReplyMarkup = models.InlineKeyboardMarkup{
+				InlineKeyboard: [][]models.InlineKeyboardButton{
+					p.callbackProcessor.AddVariants(
+						&Variant{
+							Label:  "✅",
+							Name:   "permissions_allow",
+							Domain: "permissions",
+							Value:  "allow",
+							CallbackFunc: func(variant *Variant) (string, error) {
+								err := allowPermission(p.gatewayClient, p.gatewayAddress, session)
+								if err != nil {
+									return "", err
+								}
+
+								return chunk.MarkdownV2 + "\n" + "✅ gratned", nil
+							},
+						},
+						&Variant{
+							Label:  "❌",
+							Name:   "permissions_deny",
+							Domain: "permissions",
+							Value:  "deny",
+							CallbackFunc: func(variant *Variant) (string, error) {
+								err := denyPermission(p.gatewayClient, p.gatewayAddress, session)
+								if err != nil {
+									return "", err
+								}
+
+								return chunk.MarkdownV2 + "\n" + "❌ deny", nil
+							},
+						},
+					),
+				},
+			}
+		}
+
+		_, err = instance.SendMessage(context.Background(), params)
 	}
 
 	return nil, err
@@ -275,4 +325,33 @@ func sendMessageToGateway(client *http.Client, address string, request gateway.S
 	}
 
 	return answer, nil
+}
+
+func (p *TelegramChannelPlugin) processingCallbacks(ctx context.Context, b *bot.Bot, query *models.CallbackQuery) {
+	answerCallback := func(text string) {
+		_, _ = b.AnswerCallbackQuery(ctx, &bot.AnswerCallbackQueryParams{
+			CallbackQueryID: query.ID,
+			Text:            text,
+		})
+	}
+
+	name, found := strings.CutPrefix(query.Data, pickCallbackPrefix)
+	if !found || name == "" {
+		answerCallback("error: unknown callback")
+		return
+	}
+
+	if !p.sessionAlive(name) {
+		p.editPickMessage(ctx, b, query, fmt.Sprintf("error: can't find session %s", name))
+		answerCallback("error: can't find session")
+		return
+	}
+
+	p.mu.Lock()
+	p.activeSession = name
+	p.mu.Unlock()
+
+	saveSession(p.gatewayClient, p.gatewayAddress, name)
+
+	p.editPickMessage(ctx, b, query, "active: "+name)
 }

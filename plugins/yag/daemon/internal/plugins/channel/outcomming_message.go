@@ -1,13 +1,7 @@
 package channel
 
-import "encoding/json"
-
 type Text struct {
-	ID      string `json:"id"`
-	Content string `json:"text"`
-}
-
-type RequestPermissions struct {
-	Name        string          `json:"name"`
-	ToolContent json.RawMessage `json:"tool_content"`
+	ID                  string `json:"id"`
+	IsPermissionRequest bool   `json:"is_permission_request"`
+	Content             string `json:"text"`
 }

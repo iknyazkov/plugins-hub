@@ -7,8 +7,8 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
-	"unicode/utf8"
 
+	telegramify "github.com/barbashov/telegramify-markdown-go"
 	"github.com/go-telegram/bot"
 	"github.com/go-telegram/bot/models"
 )
@@ -23,6 +23,11 @@ const (
 )
 
 func (p *TelegramChannelPlugin) handleUpdate(ctx context.Context, b *bot.Bot, update *models.Update) {
+	if update.CallbackQuery != nil && p.callbackProcessor.CanHandle(update.CallbackQuery.Data) {
+		p.handleCallback(ctx, b, update.CallbackQuery)
+		return
+	}
+
 	if update.CallbackQuery != nil {
 		p.handlePick(ctx, b, update.CallbackQuery)
 		return
@@ -202,8 +207,9 @@ func (p *TelegramChannelPlugin) replyScreen(ctx context.Context, b *bot.Bot, cha
 		return
 	}
 
-	for _, part := range splitScreenParts(string(answer.Message)) {
-		p.replyCode(ctx, b, chatID, part)
+	chunks := telegramify.RenderChunks("```"+string(answer.Message)+"```", telegramify.DefaultMaxLength)
+	for _, part := range chunks {
+		p.replyCode(ctx, b, chatID, part.MarkdownV2)
 	}
 }
 
@@ -319,79 +325,6 @@ func (p *TelegramChannelPlugin) editPickMessage(ctx context.Context, b *bot.Bot,
 	}
 }
 
-func splitScreenParts(text string) []string {
-	parts := splitTextParts(escapeMarkdownV2Code(text), telegramTextLimit-len("```\n\n```"))
-
-	wrapped := make([]string, len(parts))
-	for i, part := range parts {
-		wrapped[i] = "```\n" + part + "\n```"
-	}
-
-	return wrapped
-}
-
-func splitTextParts(text string, limit int) []string {
-	parts := make([]string, 0, 1)
-
-	current := strings.Builder{}
-	currentLen := 0
-
-	flush := func() {
-		if currentLen > 0 {
-			parts = append(parts, current.String())
-			current.Reset()
-			currentLen = 0
-		}
-	}
-
-	for line := range strings.SplitSeq(text, "\n") {
-		need := utf8.RuneCountInString(line) + 1
-
-		if need > limit {
-			flush()
-			parts = append(parts, chunksByRunes(line, limit)...)
-			continue
-		}
-
-		if currentLen+need > limit {
-			flush()
-		}
-
-		current.WriteString(line)
-		current.WriteString("\n")
-		currentLen += need
-	}
-	flush()
-
-	if len(parts) > maxMessageParts {
-		parts = parts[len(parts)-maxMessageParts:]
-	}
-
-	return parts
-}
-
-func chunksByRunes(text string, size int) []string {
-	runes := []rune(text)
-	result := make([]string, 0, len(runes)/size+1)
-
-	for start := 0; start < len(runes); start += size {
-		end := min(start+size, len(runes))
-
-		if end < len(runes) && runes[end-1] == '\\' {
-			end--
-		}
-
-		result = append(result, string(runes[start:end]))
-	}
-
-	return result
-}
-
-func escapeMarkdownV2Code(text string) string {
-	text = strings.ReplaceAll(text, `\`, `\\`)
-	return strings.ReplaceAll(text, "`", "\\`")
-}
-
 func expandHome(path string) string {
 	if path != "~" && !strings.HasPrefix(path, "~/") {
 		return path
@@ -403,4 +336,22 @@ func expandHome(path string) string {
 	}
 
 	return filepath.Join(home, strings.TrimPrefix(path, "~"))
+}
+
+func (p *TelegramChannelPlugin) handleCallback(ctx context.Context, b *bot.Bot, query *models.CallbackQuery) {
+	if !p.callbackProcessor.CanHandle(query.Data) {
+		_, _ = b.AnswerCallbackQuery(ctx, &bot.AnswerCallbackQueryParams{
+			CallbackQueryID: query.ID,
+			Text:            "error: unknown callback",
+		})
+		return
+	}
+
+	answer, err := p.callbackProcessor.Handle(query.Data)
+	if err != nil {
+		p.logger.Println(err)
+		return
+	}
+
+	p.editPickMessage(ctx, b, query, answer)
 }
