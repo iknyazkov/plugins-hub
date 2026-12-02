@@ -11,6 +11,7 @@ import (
 	telegramify "github.com/barbashov/telegramify-markdown-go"
 	"github.com/go-telegram/bot"
 	"github.com/go-telegram/bot/models"
+	"github.com/iknyazkov/yag/pkg/gateway"
 )
 
 const (
@@ -169,20 +170,21 @@ func (p *TelegramChannelPlugin) replyReboot(ctx context.Context, b *bot.Bot, cha
 }
 
 func (p *TelegramChannelPlugin) replyVersion(ctx context.Context, b *bot.Bot, chatID int64) {
-	answer, err := p.requestGateway(systemControlName, tmuxRequest{Action: "version"})
+	request := gateway.SendParameters{
+		Name:    systemControlName,
+		Payload: RequestInput{Request: VersionRequest}.PayloadMessage(),
+	}
+	answer, err := sendMessageToGateway(p.gatewayClient, p.gatewayAddress, request)
 	if err != nil {
-		p.reply(ctx, b, chatID, fmt.Sprintf("error: %v", err))
+		p.logger.Println(err)
 		return
 	}
 
-	version := new(struct {
+	var version struct {
 		Version string `json:"version"`
-	})
-	if err := json.Unmarshal(answer.Message, version); err != nil {
-		p.reply(ctx, b, chatID, fmt.Sprintf("error: failed to decode version: %v", err))
-		return
 	}
 
+	json.Unmarshal(answer.Message, &version)
 	p.reply(ctx, b, chatID, "yag "+version.Version)
 }
 

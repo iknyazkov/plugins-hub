@@ -321,32 +321,3 @@ func sendMessageToGateway(client *http.Client, address string, request gateway.S
 
 	return answer, nil
 }
-
-func (p *TelegramChannelPlugin) processingCallbacks(ctx context.Context, b *bot.Bot, query *models.CallbackQuery) {
-	answerCallback := func(text string) {
-		_, _ = b.AnswerCallbackQuery(ctx, &bot.AnswerCallbackQueryParams{
-			CallbackQueryID: query.ID,
-			Text:            text,
-		})
-	}
-
-	name, found := strings.CutPrefix(query.Data, pickCallbackPrefix)
-	if !found || name == "" {
-		answerCallback("error: unknown callback")
-		return
-	}
-
-	if !p.sessionAlive(name) {
-		p.editPickMessage(ctx, b, query, fmt.Sprintf("error: can't find session %s", name))
-		answerCallback("error: can't find session")
-		return
-	}
-
-	p.mu.Lock()
-	p.activeSession = name
-	p.mu.Unlock()
-
-	saveSession(p.gatewayClient, p.gatewayAddress, name)
-
-	p.editPickMessage(ctx, b, query, "active: "+name)
-}

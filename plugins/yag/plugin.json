@@ -1,5 +1,5 @@
 {
   "name": "yag",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Yet another gateway: tmux control daemon. Built from source and launched on session start."
 }
