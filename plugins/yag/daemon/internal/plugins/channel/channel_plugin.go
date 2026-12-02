@@ -9,6 +9,7 @@ import (
 	"log"
 	"net/http"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/iknyazkov/yag/pkg/gateway"
@@ -23,6 +24,7 @@ type ChannelPlugin struct {
 	gatewayAddress string
 	gatewayClient  *http.Client
 	logger         *log.Logger
+	mutex          sync.Mutex
 
 	messagesBuffer                map[string][]*Message
 	outcommingGatewayMessagesChan chan gateway.SendParameters
@@ -62,6 +64,7 @@ func (p *ChannelPlugin) SendMessage(payload plugin.PayloadMessage) (*plugin.Payl
 		return nil, err
 	}
 
+	p.mutex.Lock()
 	messagesInBuffer := p.messagesBuffer[message.MessageID]
 	messagesInBuffer = append(messagesInBuffer, message)
 	p.messagesBuffer[message.MessageID] = messagesInBuffer
@@ -74,6 +77,7 @@ func (p *ChannelPlugin) SendMessage(payload plugin.PayloadMessage) (*plugin.Payl
 		p.enqueueMessages(messagesInBuffer)
 		p.messagesBuffer[message.MessageID] = nil
 	}
+	p.mutex.Unlock()
 
 	return nil, nil
 }

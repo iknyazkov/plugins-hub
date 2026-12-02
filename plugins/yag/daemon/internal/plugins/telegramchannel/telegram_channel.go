@@ -33,11 +33,6 @@ const (
 	requestPermission = "requestPermissions"
 )
 
-var (
-	requestPermissionsDeny  = requestPermission + "_denied"
-	requestPermissionsAllow = requestPermission + "_allow"
-)
-
 type config struct {
 	TelegramBotToken string `json:"telegram_bot_token"`
 	SocksProxy       string `json:"socks_proxy"`
