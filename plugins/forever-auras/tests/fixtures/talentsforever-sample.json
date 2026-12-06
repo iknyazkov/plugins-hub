@@ -1,0 +1,963 @@
+{
+ "_attribution": "Test fixture: a small slice of the talentsforever.com data export (https://talentsforever.com/data.json, generated 2026-12-05), copied verbatim and trimmed to a few entries. Data from talentsforever.com (https://talentsforever.com), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Game names and tooltip text belong to Blizzard Entertainment.",
+ "_readme": "talentsforever.com data export. Fan-made WoW Forever talent calculator; talents, racials, Legacy perks and the class spellbooks come from the WoW Forever client's own data files (the site began as frame-by-frame reads of the BlizzCon 2026 demo), so numbers can lag live tuning. A class can carry the server's hotfixes over the build it was read from, where the client's files do not have them: that class's talents.source line says so and names the days, and a spell rank a hotfix changed names it in its src. talents: per class, trees with talents (row/col are 1-based grid positions, max is the rank cap, desc lists the tooltip text of each rank, rank 1 first, as the client's files give it at level 60, or in the game's own words where a rank was read in game; confirmed lists the ranks whose text is real and not an estimate, which is every rank for trees from the beta client; classic compares the talent with Classic Era: status same, moved, changed or new, Classic's tree, row, col, rank count and rank 1 text, and renamed, note or replaces where they apply). spellbooks: per class, every trainer spell to level 60 with every rank (levels = the level each rank is learned at; checked = that class's city trainer was read in game, the rest are from the files only; the General tab is kept by hand from the demo and in-game reads). spell_desc: tooltip text keyed class|spell|rank, s=beta means the beta client's text at level 60 with no gear, s=demo means read off the BlizzCon demo footage, or read in game where src begins Read in game, s=classic means Wowhead Classic fallback, nt=1, 2, 3 or 4 means the class trainer does not sell that rank (1 portal trainer, 2 tome, quest or drop, 3 comes with the talent: taking the talent puts it in the book, 4 not sold by the class trainer, checked in game, and where it is learned is not known yet), ns=quest means a class quest teaches it (Wowhead Forever and Blizzard's notes), not a trainer read. racials and legacy: racial abilities and the Legacy perk trees. changelog: what changed on the site, newest first. License: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). You may copy, adapt and republish this data, including commercially, as long as you credit talentsforever.com with a link. Game names, icons and tooltip text belong to Blizzard Entertainment.",
+ "license": "CC-BY-4.0",
+ "attribution": "Data from talentsforever.com (https://talentsforever.com)",
+ "generated": "2026-12-05",
+ "talents": {
+  "Mage": {
+   "icon": "class_mage",
+   "trees": [
+    {
+     "name": "Frost",
+     "bg": 61,
+     "icon": "spell_frost_frostbolt02",
+     "talents": [
+      {
+       "name": "Ice Block",
+       "max": 1,
+       "row": 4,
+       "col": 2,
+       "passive": false,
+       "icon": "spell_frost_frost",
+       "desc": [
+        "You become encased in a block of ice, protecting you from all physical attacks and spells for 10 sec, but during that time you cannot attack, move, or cast spells."
+       ],
+       "complete": true,
+       "confirmed": [
+        1
+       ],
+       "src": "beta",
+       "cost": "15 Mana | Instant | 5 min cooldown",
+       "classic": {
+        "status": "moved",
+        "tree": "Frost",
+        "row": 5,
+        "col": 2,
+        "max": 1,
+        "text": "You become encased in a block of ice, protecting you from all physical attacks and spells for 10 sec, but during that time you cannot attack, move or cast spells.",
+        "moved": true
+       }
+      }
+     ],
+     "removed": [
+      {
+       "name": "Piercing Ice",
+       "max": 3,
+       "text": "Increases the damage done by your Frost spells by 2%.",
+       "row": 3
+      }
+     ]
+    }
+   ],
+   "source": "Talent trees and every rank's text from the WoW Forever client, build 1.60.1.70755. Some Mage numbers follow Blizzard's development notes of 2 Nov 2026, ahead of any game data. The Mage trees carry the server's hotfixes of 3 Nov 2026 over that build, read from the game's hotfix data and cross-checked with Blizzard's notes or Wowhead's tooltips; those are not in the client's files.",
+   "classic_total": 49
+  }
+ },
+ "spellbooks": {
+  "Druid": {
+   "race": "",
+   "level": 60,
+   "seen": "",
+   "missing": [],
+   "general": [
+    [
+     "Attack",
+     ""
+    ],
+    [
+     "Armor Proficiency",
+     "Passive"
+    ],
+    [
+     "Dodge",
+     "Passive"
+    ]
+   ],
+   "tabs": [
+    {
+     "name": "Restoration",
+     "spells": [
+      [
+       "Rejuvenation",
+       "Rank 1"
+      ],
+      [
+       "Rejuvenation",
+       "Rank 2"
+      ],
+      [
+       "Rejuvenation",
+       "Rank 3"
+      ]
+     ]
+    }
+   ],
+   "notes": [],
+   "source": "beta",
+   "build": "1.60.1.70755",
+   "levels": {
+    "Rejuvenation": [
+     4,
+     10,
+     16,
+     22,
+     28,
+     34,
+     40,
+     46,
+     52,
+     58,
+     60
+    ]
+   },
+   "talents": [
+    "Feral Charge",
+    "Insect Swarm",
+    "Lacerate",
+    "Moonkin Form",
+    "Nature's Swiftness",
+    "Primal Bite",
+    "Shifting Power",
+    "Swiftmend",
+    "Wild Growth"
+   ],
+   "icons": {
+    "Rejuvenation": "spell_nature_rejuvenation"
+   },
+   "gone": [
+    "Faerie Fire (Feral)",
+    "Tiger's Fury"
+   ]
+  }
+ },
+ "spell_desc": {
+  "Warrior|Attack|": {
+   "l": [],
+   "d": "",
+   "s": "demo",
+   "src": "Read in game on all nine classes, 17 Sep 2026: the game shows the name and nothing else",
+   "r": "",
+   "lv": "",
+   "id": 6603
+  },
+  "Warrior|Dual Wield|Passive": {
+   "l": [
+    [
+     "Passive",
+     ""
+    ]
+   ],
+   "d": "Allows one-hand and off-hand weapons to be equipped in the off-hand.",
+   "s": "beta",
+   "src": "beta client 1.60.1.70170, spell 674 (the same words as Classic)",
+   "r": "",
+   "lv": "",
+   "id": 674
+  },
+  "Warrior|Charge|Rank 1": {
+   "l": [
+    [
+     "",
+     "8-25 yd range"
+    ],
+    [
+     "Instant",
+     "15 sec cooldown"
+    ],
+    [
+     "Requires Battle Stance",
+     ""
+    ]
+   ],
+   "d": "Charge an enemy, generate 9 Rage, and Stun it for 1 sec. Cannot be used in combat.",
+   "s": "beta",
+   "src": "game client 1.60.1.70755",
+   "r": "",
+   "lv": "Learned at level 4",
+   "id": 100,
+   "sc": "Physical",
+   "cs": "same"
+  },
+  "Warrior|Charge|Rank 2": {
+   "l": [
+    [
+     "",
+     "8-25 yd range"
+    ],
+    [
+     "Instant",
+     "15 sec cooldown"
+    ],
+    [
+     "Requires Battle Stance",
+     ""
+    ]
+   ],
+   "d": "Charge an enemy, generate 12 Rage, and Stun it for 1 sec. Cannot be used in combat.",
+   "s": "beta",
+   "src": "game client 1.60.1.70755",
+   "r": "",
+   "lv": "Learned at level 26",
+   "id": 6178,
+   "sc": "Physical",
+   "cs": "same"
+  },
+  "Warrior|Charge|Rank 3": {
+   "l": [
+    [
+     "",
+     "8-25 yd range"
+    ],
+    [
+     "Instant",
+     "15 sec cooldown"
+    ],
+    [
+     "Requires Battle Stance",
+     ""
+    ]
+   ],
+   "d": "Charge an enemy, generate 15 Rage, and Stun it for 1 sec. Cannot be used in combat.",
+   "s": "beta",
+   "src": "game client 1.60.1.70755",
+   "r": "",
+   "lv": "Learned at level 46",
+   "id": 11578,
+   "sc": "Physical",
+   "cs": "same"
+  },
+  "Paladin|Hammer of Wrath|Rank 1": {
+   "l": [
+    [
+     "295 Mana",
+     "30 yd range"
+    ],
+    [
+     "1 sec cast",
+     "6 sec cooldown"
+    ]
+   ],
+   "d": "Hurls a hammer that strikes an enemy for 286 to 314 Holy damage. Only usable on enemies that have 20% or less health.",
+   "s": "beta",
+   "src": "game client 1.60.1.70755",
+   "r": "",
+   "lv": "Learned at level 44",
+   "id": 24275,
+   "co": "42.9% of spell power (direct)",
+   "sc": "Holy",
+   "cs": "changed",
+   "ck": "n",
+   "cd": "Hurls a hammer that strikes an enemy for 316 to 348 Holy damage. Only usable on enemies that have 20% or less health."
+  },
+  "Paladin|Hammer of Wrath|Rank 2": {
+   "l": [
+    [
+     "360 Mana",
+     "30 yd range"
+    ],
+    [
+     "1 sec cast",
+     "6 sec cooldown"
+    ]
+   ],
+   "d": "Hurls a hammer that strikes an enemy for 382 to 420 Holy damage. Only usable on enemies that have 20% or less health.",
+   "s": "beta",
+   "src": "game client 1.60.1.70755",
+   "r": "",
+   "lv": "Learned at level 52",
+   "id": 24274,
+   "co": "42.9% of spell power (direct)",
+   "sc": "Holy",
+   "cs": "changed",
+   "ck": "n",
+   "cd": "Hurls a hammer that strikes an enemy for 412 to 454 Holy damage. Only usable on enemies that have 20% or less health."
+  },
+  "Paladin|Hammer of Wrath|Rank 3": {
+   "l": [
+    [
+     "425 Mana",
+     "30 yd range"
+    ],
+    [
+     "1 sec cast",
+     "6 sec cooldown"
+    ]
+   ],
+   "d": "Hurls a hammer that strikes an enemy for 474 to 522 Holy damage. Only usable on enemies that have 20% or less health.",
+   "s": "beta",
+   "src": "game client 1.60.1.70755",
+   "r": "",
+   "lv": "Learned at level 60",
+   "id": 24239,
+   "co": "42.9% of spell power (direct)",
+   "sc": "Holy",
+   "cs": "changed",
+   "ck": "n",
+   "cd": "Hurls a hammer that strikes an enemy for 504 to 556 Holy damage. Only usable on enemies that have 20% or less health."
+  },
+  "Paladin|Blessing of Might|Rank 1": {
+   "l": [
+    [
+     "20 Mana",
+     "30 yd range"
+    ],
+    [
+     "Instant",
+     ""
+    ]
+   ],
+   "d": "Places a Blessing on the friendly target, increasing melee attack power by 14 for 1 hour. Players may only have one Blessing on them per Paladin at any one time.",
+   "s": "beta",
+   "src": "game client 1.60.1.70755",
+   "r": "",
+   "lv": "Learned at level 4",
+   "id": 19740,
+   "sc": "Holy",
+   "cs": "changed",
+   "ck": "r",
+   "cd": "Places a Blessing on the friendly target, increasing melee attack power by 20 for 5 min. Players may only have one Blessing on them per Paladin at any one time."
+  },
+  "Paladin|Greater Blessing of Might|Rank 1": {
+   "l": [
+    [
+     "220 Mana",
+     "40 yd range"
+    ],
+    [
+     "Instant",
+     ""
+    ],
+    [
+     "Reagents: Symbol of Kings",
+     ""
+    ]
+   ],
+   "d": "Gives all members of the raid or group that share the same class with the target the Greater Blessing of Might, increasing melee attack power by 112 for 1 hour. Players may only have one Blessing on them per Paladin at any one time.",
+   "s": "beta",
+   "src": "game client 1.60.1.70755",
+   "r": "",
+   "lv": "Learned at level 52",
+   "id": 25782,
+   "sc": "Holy",
+   "cs": "changed",
+   "ck": "r",
+   "cd": "Gives all members of the raid or group that share the same class with the target the Greater Blessing of Might, increasing melee attack power by 155 for 15 min. Players may only have one Blessing on them per Paladin at any one time."
+  },
+  "Hunter|Dual Wield|Passive": {
+   "l": [
+    [
+     "Passive",
+     ""
+    ]
+   ],
+   "d": "Allows one-hand and off-hand weapons to be equipped in the off-hand.",
+   "s": "beta",
+   "src": "beta client 1.60.1.70170, spell 674 (the same words as Classic)",
+   "r": "",
+   "lv": "",
+   "id": 674
+  },
+  "Hunter|Charge|Rank 1": {
+   "l": [
+    [
+     "35 Focus",
+     "8-25 yd range"
+    ],
+    [
+     "Instant",
+     "25 sec cooldown"
+    ],
+    [
+     "Pet: Boar",
+     ""
+    ]
+   ],
+   "d": "Charges an enemy, immobilizes it for 1 sec, and adds 66 melee attack power to the boar's next attack.",
+   "s": "beta",
+   "src": "game client 1.60.1.70755",
+   "r": "",
+   "lv": "Learned at level 1",
+   "id": 7371,
+   "sc": "Physical",
+   "cs": "changed",
+   "ck": "n",
+   "cd": "Charges an enemy, immobilizes it for 1 sec, and adds 60 melee attack power to the boar's next attack."
+  },
+  "Hunter|Charge|Rank 2": {
+   "l": [
+    [
+     "35 Focus",
+     "8-25 yd range"
+    ],
+    [
+     "Instant",
+     "25 sec cooldown"
+    ],
+    [
+     "Pet: Boar",
+     ""
+    ]
+   ],
+   "d": "Charges an enemy, immobilizes it for 1 sec, and adds 130 melee attack power to the boar's next attack.",
+   "s": "beta",
+   "src": "game client 1.60.1.70755",
+   "r": "",
+   "lv": "Learned at level 12",
+   "id": 26177,
+   "sc": "Physical",
+   "cs": "changed",
+   "ck": "n",
+   "cd": "Charges an enemy, immobilizes it for 1 sec, and adds 112 melee attack power to the boar's next attack."
+  },
+  "Rogue|Pick Lock|": {
+   "l": [
+    [
+     "5 yd range",
+     ""
+    ],
+    [
+     "5 sec cast",
+     ""
+    ],
+    [
+     "Tools: Thieves' Tools",
+     ""
+    ]
+   ],
+   "d": "Allows opening of locked chests and doors.",
+   "s": "demo",
+   "src": "Savix's Rogue, 12 Sep",
+   "r": "",
+   "lv": "",
+   "id": null,
+   "cs": "same"
+  },
+  "Priest|Attack|": {
+   "l": [],
+   "d": "",
+   "s": "demo",
+   "src": "Read in game on all nine classes, 17 Sep 2026: the game shows the name and nothing else",
+   "r": "",
+   "lv": "",
+   "id": 6603
+  },
+  "Mage|Comprehend Scroll|": {
+   "l": [
+    [
+     "",
+     "5 yd range"
+    ],
+    [
+     "Instant",
+     ""
+    ]
+   ],
+   "d": "Decipher an untranslated scroll.",
+   "s": "beta",
+   "src": "read in game at Maginor Dumas, Stormwind City",
+   "r": "",
+   "lv": "Learned at level 6",
+   "id": null,
+   "cs": "new"
+  },
+  "Mage|Polymorph|Turtle": {
+   "l": [
+    [
+     "150 Mana",
+     "30 yd range"
+    ],
+    [
+     "1.5 sec cast",
+     ""
+    ]
+   ],
+   "d": "Transforms the enemy into a turtle, forcing it to wander around for up to 50 sec. While wandering, the turtle cannot attack or cast spells but will regenerate very quickly. Any damage will transform the target back into its normal form. Only one target can be polymorphed at a time. Only works on Beasts, Humanoids and Critters.",
+   "s": "beta",
+   "src": "game client 1.60.1.70755",
+   "r": "",
+   "lv": "Learned at level 60",
+   "id": 28271,
+   "sc": "Arcane",
+   "nt": 2,
+   "cs": "same"
+  },
+  "Mage|Polymorph|Pig": {
+   "l": [
+    [
+     "150 Mana",
+     "30 yd range"
+    ],
+    [
+     "1.5 sec cast",
+     ""
+    ]
+   ],
+   "d": "Transforms the enemy into a pig, forcing it to wander around for up to 50 sec. While wandering, the pig cannot attack or cast spells but will regenerate very quickly. Any damage will transform the target back into its normal form. Only one target can be polymorphed at a time. Only works on Beasts, Humanoids and Critters.",
+   "s": "beta",
+   "src": "game client 1.60.1.70755",
+   "r": "",
+   "lv": "Learned at level 60",
+   "id": 28272,
+   "sc": "Arcane",
+   "nt": 2,
+   "cs": "same"
+  },
+  "Mage|Polymorph|Rank 1": {
+   "l": [
+    [
+     "60 Mana",
+     "30 yd range"
+    ],
+    [
+     "1.5 sec cast",
+     ""
+    ]
+   ],
+   "d": "Transforms the enemy into a sheep, forcing it to wander around for up to 20 sec. While wandering, the sheep cannot attack or cast spells but will regenerate very quickly. Any damage will transform the target back into its normal form. Only one target can be polymorphed at a time. Only works on Beasts, Humanoids and Critters.",
+   "s": "beta",
+   "src": "game client 1.60.1.70755",
+   "r": "",
+   "lv": "Learned at level 8",
+   "id": 118,
+   "sc": "Arcane",
+   "cs": "same"
+  },
+  "Mage|Polymorph|Rank 2": {
+   "l": [
+    [
+     "90 Mana",
+     "30 yd range"
+    ],
+    [
+     "1.5 sec cast",
+     ""
+    ]
+   ],
+   "d": "Transforms the enemy into a sheep, forcing it to wander around for up to 30 sec. While wandering, the sheep cannot attack or cast spells but will regenerate very quickly. Any damage will transform the target back into its normal form. Only one target can be polymorphed at a time. Only works on Beasts, Humanoids and Critters.",
+   "s": "beta",
+   "src": "game client 1.60.1.70755",
+   "r": "",
+   "lv": "Learned at level 20",
+   "id": 12824,
+   "sc": "Arcane",
+   "cs": "same"
+  },
+  "Mage|Ice Barrier|Rank 1": {
+   "l": [
+    [
+     "305 Mana",
+     ""
+    ],
+    [
+     "Instant",
+     "30 sec cooldown"
+    ]
+   ],
+   "d": "Shield yourself, absorbing 447 damage and increasing your Frost damage by 15% for 1 min. While shielded, your Frost damage is increased by an additional 5% and you do not lose casting time when you take damage.",
+   "s": "beta",
+   "src": "game client 1.60.1.70755",
+   "r": "",
+   "lv": "Learned at level 40",
+   "id": 11426,
+   "sc": "Frost",
+   "nt": 3,
+   "cs": "changed",
+   "ck": "r",
+   "cd": "Instantly shields you, absorbing 454 damage. Lasts 1 min. While the shield holds, spells will not be interrupted."
+  },
+  "Mage|Ice Barrier|Rank 2": {
+   "l": [
+    [
+     "360 Mana",
+     ""
+    ],
+    [
+     "Instant",
+     "30 sec cooldown"
+    ]
+   ],
+   "d": "Shield yourself, absorbing 561 damage and increasing your Frost damage by 15% for 1 min. While shielded, your Frost damage is increased by an additional 5% and you do not lose casting time when you take damage.",
+   "s": "beta",
+   "src": "game client 1.60.1.70755",
+   "r": "",
+   "lv": "Learned at level 46",
+   "id": 13031,
+   "sc": "Frost",
+   "cs": "changed",
+   "ck": "r",
+   "cd": "Instantly shields you, absorbing 568 damage. Lasts 1 min. While the shield holds, spells will not be interrupted."
+  },
+  "Mage|Ice Barrier|Rank 3": {
+   "l": [
+    [
+     "420 Mana",
+     ""
+    ],
+    [
+     "Instant",
+     "30 sec cooldown"
+    ]
+   ],
+   "d": "Shield yourself, absorbing 692 damage and increasing your Frost damage by 15% for 1 min. While shielded, your Frost damage is increased by an additional 5% and you do not lose casting time when you take damage.",
+   "s": "beta",
+   "src": "game client 1.60.1.70755",
+   "r": "",
+   "lv": "Learned at level 52",
+   "id": 13032,
+   "sc": "Frost",
+   "cs": "changed",
+   "ck": "r",
+   "cd": "Instantly shields you, absorbing 699 damage. Lasts 1 min. While the shield holds, spells will not be interrupted."
+  },
+  "Mage|Ice Block|": {
+   "l": [
+    [
+     "15 Mana",
+     ""
+    ],
+    [
+     "Instant",
+     "5 min cooldown"
+    ]
+   ],
+   "d": "You become encased in a block of ice, protecting you from all physical attacks and spells for 10 sec, but during that time you cannot attack, move, or cast spells.",
+   "s": "beta",
+   "src": "game client 1.60.1.70755",
+   "r": "",
+   "lv": "Learned at level 25",
+   "id": 11958,
+   "sc": "Frost",
+   "nt": 3,
+   "cs": "same"
+  },
+  "Warlock|Bane of Agony|Rank 1": {
+   "l": [
+    [
+     "25 Mana",
+     "30 yd range"
+    ],
+    [
+     "Instant",
+     ""
+    ]
+   ],
+   "d": "Afflicts the target with agony, causing 72 Shadow damage over 24 sec. This damage is dealt slowly at first, and builds up as the Bane reaches its full duration. Only one Bane per Warlock can be active on any one target.",
+   "s": "beta",
+   "src": "game client 1.60.1.70755",
+   "r": "",
+   "lv": "Learned at level 8",
+   "id": 980,
+   "co": "13.3% of spell power (per tick)",
+   "sc": "Shadow",
+   "was": "Curse of Agony",
+   "cs": "changed",
+   "ck": "r",
+   "cd": "Curses the target with agony, causing 84 Shadow damage over 24 sec. This damage is dealt slowly at first, and builds up as the Curse reaches its full duration. Only one Curse per Warlock can be active on any one target.",
+   "cc": "4.6% of spell power (per tick)",
+   "cl": [
+    [
+     "scales with 4.6% of spell power (per tick)",
+     ""
+    ]
+   ]
+  },
+  "Warlock|Bane of Agony|Rank 2": {
+   "l": [
+    [
+     "50 Mana",
+     "30 yd range"
+    ],
+    [
+     "Instant",
+     ""
+    ]
+   ],
+   "d": "Afflicts the target with agony, causing 120 Shadow damage over 24 sec. This damage is dealt slowly at first, and builds up as the Bane reaches its full duration. Only one Bane per Warlock can be active on any one target.",
+   "s": "beta",
+   "src": "game client 1.60.1.70755",
+   "r": "",
+   "lv": "Learned at level 18",
+   "id": 1014,
+   "co": "13.3% of spell power (per tick)",
+   "sc": "Shadow",
+   "was": "Curse of Agony",
+   "cs": "changed",
+   "ck": "r",
+   "cd": "Curses the target with agony, causing 180 Shadow damage over 24 sec. This damage is dealt slowly at first, and builds up as the Curse reaches its full duration. Only one Curse per Warlock can be active on any one target.",
+   "cc": "7.7% of spell power (per tick)",
+   "cl": [
+    [
+     "scales with 7.7% of spell power (per tick)",
+     ""
+    ]
+   ]
+  },
+  "Warlock|Bane of Doom|": {
+   "l": [
+    [
+     "300 Mana",
+     "30 yd range"
+    ],
+    [
+     "Instant",
+     "1 min cooldown"
+    ]
+   ],
+   "d": "Afflicts the target with impending doom, causing 1,742 Shadow damage after 1 min. If the target dies from this damage, there is a chance that a Doomguard will be summoned. Cannot be cast on players. Only one Bane per Warlock can be active on any one target.",
+   "s": "beta",
+   "src": "game client 1.60.1.70755",
+   "r": "",
+   "lv": "Learned at level 60",
+   "id": 603,
+   "co": "400% of spell power (per tick)",
+   "sc": "Shadow",
+   "was": "Curse of Doom",
+   "cs": "changed",
+   "ck": "r",
+   "cd": "Curses the target with impending doom, causing 3,200 Shadow damage after 1 min. If the target dies from this damage, there is a chance that a Doomguard will be summoned. Cannot be cast on players.",
+   "cc": "100% of spell power (per tick)",
+   "cl": [
+    [
+     "scales with 100% of spell power (per tick)",
+     ""
+    ]
+   ]
+  },
+  "Druid|Bear Form|Shapeshift": {
+   "l": [
+    [
+     "55% of base mana",
+     ""
+    ],
+    [
+     "Instant",
+     ""
+    ]
+   ],
+   "d": "Shapeshift into Bear Form, increasing Attack Power by 120, Armor contribution from items by 180%, and Health by 560. Also protects the caster from Polymorph effects and allows the use of various bear abilities.\n\nThe act of shapeshifting frees the caster of Polymorph and Movement Impairing effects.",
+   "s": "beta",
+   "src": "game client 1.60.1.70755, server hotfix 2026-11-06",
+   "r": "",
+   "lv": "Learned at level 10",
+   "id": 5487,
+   "sc": "Physical",
+   "nt": 2,
+   "ns": "quest",
+   "fx": "Your gear works in form now: your weapon adds to your melee damage in Bear Form, weapon enchants like Crusader and procs like Windfury Totem work in Bear and Cat Form, and you can drink potions and use items without shifting out (Blizzard's Class Highlights Part 3, 0:29 to 1:48). Blizzard's 2 Nov notes raise its threat bonus from 50% to 115%, to make up for Blessing of Salvation's removal.",
+   "cs": "changed",
+   "ck": "r",
+   "cd": "Shapeshift into a bear, increasing melee attack power by 120, armor contribution from items by 180%, and health by 560. Also protects the caster from Polymorph effects and allows the use of various bear abilities. The act of shapeshifting frees the caster of Polymorph and Movement Impairing effects."
+  },
+  "Druid|Rejuvenation|Rank 1": {
+   "l": [
+    [
+     "25 Mana",
+     "40 yd range"
+    ],
+    [
+     "Instant",
+     ""
+    ]
+   ],
+   "d": "Heals the target for 32 over 12 sec.",
+   "s": "beta",
+   "src": "game client 1.60.1.70755",
+   "r": "",
+   "lv": "Learned at level 4",
+   "id": 774,
+   "co": "20% of spell power (per tick)",
+   "sc": "Nature",
+   "cs": "changed",
+   "ck": "n",
+   "cc": "8% of spell power (per tick)",
+   "cl": [
+    [
+     "scales with 8% of spell power (per tick)",
+     ""
+    ]
+   ]
+  },
+  "Druid|Rejuvenation|Rank 2": {
+   "l": [
+    [
+     "40 Mana",
+     "40 yd range"
+    ],
+    [
+     "Instant",
+     ""
+    ]
+   ],
+   "d": "Heals the target for 48 over 12 sec.",
+   "s": "beta",
+   "src": "game client 1.60.1.70755",
+   "r": "",
+   "lv": "Learned at level 10",
+   "id": 1058,
+   "co": "20% of spell power (per tick)",
+   "sc": "Nature",
+   "cs": "changed",
+   "ck": "n",
+   "cd": "Heals the target for 56 over 12 sec.",
+   "cc": "12.5% of spell power (per tick)",
+   "cl": [
+    [
+     "scales with 12.5% of spell power (per tick)",
+     ""
+    ]
+   ]
+  },
+  "Druid|Rejuvenation|Rank 3": {
+   "l": [
+    [
+     "75 Mana",
+     "40 yd range"
+    ],
+    [
+     "Instant",
+     ""
+    ]
+   ],
+   "d": "Heals the target for 92 over 12 sec.",
+   "s": "beta",
+   "src": "game client 1.60.1.70755",
+   "r": "",
+   "lv": "Learned at level 16",
+   "id": 1430,
+   "co": "20% of spell power (per tick)",
+   "sc": "Nature",
+   "cs": "changed",
+   "ck": "n",
+   "cd": "Heals the target for 116 over 12 sec.",
+   "cc": "17% of spell power (per tick)",
+   "cl": [
+    [
+     "scales with 17% of spell power (per tick)",
+     ""
+    ]
+   ]
+  }
+ },
+ "racials": {
+  "Alliance": [
+   {
+    "race": "Human",
+    "icon": "race_human_male",
+    "classes": [
+     "Warrior",
+     "Paladin",
+     "Hunter",
+     "Rogue",
+     "Priest",
+     "Mage",
+     "Warlock"
+    ],
+    "abilities": [
+     [
+      "Ruthless",
+      "Increases your critical strike chance with all spells and attacks by 1%.",
+      "ability_rogue_eviscerate"
+     ],
+     [
+      "The Human Spirit",
+      "Spirit increased by 10%.",
+      "inv_enchant_shardbrilliantsmall"
+     ],
+     [
+      "Perception",
+      "Instant, 3 min cooldown. Dramatically increases stealth detection for 20 sec.",
+      "spell_nature_sleep"
+     ],
+     [
+      "Will to Survive",
+      "Instant, 3 min cooldown. Instantly removes all Stun effects.",
+      "spell_shadow_charm"
+     ]
+    ]
+   }
+  ]
+ },
+ "class_racials": {
+  "Priest": {
+   "note": "Spell text from the game client. Which race gets which spell was first seen in the demo.",
+   "races": {
+    "Human": [
+     [
+      "Divine Grace",
+      "40 yd range, Instant, 10 min cooldown. Instantly heals a friendly target below 50% Health for 1,285 to 1,513 and removes Weakened Soul from that target. Cannot be cast on self.",
+      "ability_priest_savinggrace"
+     ],
+     [
+      "Feedback",
+      "230 Mana, Instant, 3 min cooldown. The priest becomes surrounded with anti-magic energy.  Any successful spell cast against the priest will burn 105 of the attacker's Mana, causing 1 Shadow damage for each point of Mana burned.  Lasts 15 sec.",
+      "spell_shadow_ritualofsacrifice"
+     ]
+    ]
+   }
+  }
+ },
+ "class_abilities": {
+  "Paladin": [
+   [
+    "Judgement",
+    "Changed: it no longer eats your seal. 10 yd range, 10 sec cooldown. Judging Seal of Fury taunts for 3 sec since the launch realms' hotfix of 30 Oct.",
+    "spell_holy_righteousfury"
+   ]
+  ]
+ },
+ "legacy": {
+  "note": "Earned from challenges anywhere on your account, and every character gets the same points to spend in its own trees. 16 points at launch. Some perks need points in their tree first, a few need the perk before them. The ? slots are placeholders.",
+  "points": 16,
+  "source": "WoW Forever client 1.60.1.71139",
+  "trees": [
+   {
+    "id": 1188,
+    "name": "Adventure",
+    "icon": "inv_misc_map_01",
+    "perks": [
+     {
+      "name": "High Alert",
+      "max": 2,
+      "row": 1,
+      "col": 2,
+      "icon": "spell_shadow_detectlesserinvisibility",
+      "ranks": [
+       "Increases your ability to detect nearby targets with Stealth as if your level were increased by 1. Ineffective in Battlegrounds.",
+       "Increases your ability to detect nearby targets with Stealth as if your level were increased by 2. Ineffective in Battlegrounds."
+      ],
+      "gate": 5
+     }
+    ]
+   }
+  ],
+  "challenges": [
+   {
+    "group": "Dungeons and raids",
+    "name": "Conqueror of the Lair",
+    "desc": "Defeat Onyxia.",
+    "points": 1
+   },
+   {
+    "group": "Classes",
+    "name": "Novice Warrior",
+    "desc": "Reach level 25 for the first time on a Warrior.",
+    "points": 1
+   }
+  ]
+ },
+ "changelog": [
+  {
+   "date": "2026-11-18",
+   "tag": "spells",
+   "title": "Enchanted Flare leaves the Hunter spellbook",
+   "text": "The Hunter spellbook listed Enchanted Flare under Marksmanship, but nobody has shown a way to learn it. No trainer sells it and no talent gives it. The only thing that teaches it is a tome from Season of Discovery that Wowhead has not seen in WoW: Forever. Thanks to <a href=\"https://www.reddit.com/user/Lethargic44\" target=\"_blank\" rel=\"noopener\">u/Lethargic44</a> for the catch. Flare stays."
+  },
+  {
+   "date": "2026-11-18",
+   "tag": "spells",
+   "title": "Lacerate leaves the Hunter spellbook",
+   "text": "The Hunter spellbook listed Lacerate under Survival, but a Hunter cannot learn it. The game's files carry it, no trainer sells it and no talent gives it. Thanks to <a href=\"https://www.reddit.com/user/Lethargic44\" target=\"_blank\" rel=\"noopener\">u/Lethargic44</a> for the catch. The Druid's Lacerate is real and stays."
+  }
+ ]
+}

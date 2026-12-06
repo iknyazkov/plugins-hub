@@ -46,6 +46,7 @@ directories directly.
 | `handoff` | Session handoff: `/handoff:handoff` compacts the dialog into a document (suggested skills, artifacts by path/URL, no secrets), `/handoff:pick-up` resumes from it; queue of up to 3 files per project in the OS temp dir, managed by `handoff.py` | CC, Codex, opencode |
 | `rea` | Reverse engineering for agents — native binaries, Electron/JavaScript apps, .NET assemblies, packaged apps, firmware, websites; MCP server from the pinned npm package [rea-agents](https://www.npmjs.com/package/rea-agents) | CC |
 | `yag` | yet-antoher-gateway | CC |
+| `forever-auras` | Generate ForeverAuras auras for World of Warcraft: Forever from a plain-language request and install them into the game via the bundled FABridge addon; `/forever-auras:aura <request>` | CC |
 
 ## Credits
 
@@ -59,6 +60,8 @@ directories directly.
   plugin's LICENSE).
 - `peon-ping` — engine upstream [PeonPing/peon-ping](https://github.com/PeonPing/peon-ping)
   (MIT), pinned as a submodule.
+- `forever-auras` — spell seed derived from [talentsforever.com](https://talentsforever.com)
+  data (CC BY 4.0, see the plugin's NOTICE).
 - `web` — engine upstream [iknyazkov/websearch](https://github.com/iknyazkov/websearch),
   pinned as a submodule.
 - `rea` — not vendored: installed from the npm package

@@ -67,6 +67,12 @@
       "source": "./plugins/yag",
       "description": "yet another gateway",
       "version": "0.2.3"
+    },
+    {
+      "name": "forever-auras",
+      "source": "./plugins/forever-auras",
+      "description": "Generate ForeverAuras (WoW: Forever) auras from a natural-language request and install them into the game through the bundled FABridge addon: /forever-auras:aura <request>.",
+      "version": "0.1.0"
     }
   ]
 }

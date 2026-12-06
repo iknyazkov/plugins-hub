@@ -1,0 +1,9 @@
+#!/bin/sh
+# forever-auras — CLI wrapper for the plugin's Python package.
+#
+# Runs `python -m forever_auras` inside the plugin's uv project. uv syncs the
+# project environment on the first run (creates .venv next to pyproject.toml),
+# so the skill can call `forever-auras` by name from any working directory.
+set -eu
+PLUGIN_ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
+exec uv run --project "$PLUGIN_ROOT" python -m forever_auras "$@"

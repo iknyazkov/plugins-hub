@@ -1,0 +1,5 @@
+{
+  "name": "forever-auras",
+  "version": "0.1.0",
+  "description": "Generate ForeverAuras (WoW: Forever) auras from a natural-language request and install them into the game through the bundled FABridge addon: /forever-auras:aura <request>."
+}
