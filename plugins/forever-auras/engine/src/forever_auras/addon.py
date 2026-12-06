@@ -39,7 +39,7 @@ class InstallResult:
 
 def template_dir() -> Path:
     """``<plugin root>/bridge/FABridge`` holding the static ``Core.lua``."""
-    return Path(__file__).resolve().parents[2] / "assets" / BRIDGE_NAME
+    return Path(__file__).resolve().parent / "assets" / BRIDGE_NAME
 
 
 def addon_dir(game_dir: Path) -> Path:
