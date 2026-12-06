@@ -69,13 +69,16 @@ the game directory can be set with `--game-dir` or `FOREVER_GAME_DIR`.
 ## Development
 
 ```bash
+cd skills/aura
 make install   # uv sync
 make test      # pytest (codec round-trips on public strings, LuaJIT oracle, builder goldens)
 make lint      # ruff + mypy --strict
 ```
 
-Standard library only at runtime. The spec format is documented in
-`skills/aura/references/spec-schema.md`.
+The Python sources live inside the skill (`skills/aura/src/`, per the Agent Skills
+layout: the skill is the self-contained unit). Standard library only at runtime.
+The spec format is documented in `skills/aura/references/spec-schema.md`; the
+FABridge addon template is a build asset at `skills/aura/assets/FABridge/`.
 
 ## Credits
 

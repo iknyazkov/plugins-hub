@@ -2,7 +2,7 @@
 
 ## Spell seed — talentsforever.com
 
-`src/forever_auras/data/spells.json` is derived from
+`skills/aura/src/forever_auras/data/spells.json` is derived from
 <https://talentsforever.com/data.json> (generated 2026-12-05, client build 1.60.1.70755).
 
 License: CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>).

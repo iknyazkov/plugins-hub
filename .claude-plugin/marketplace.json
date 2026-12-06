@@ -72,7 +72,7 @@
       "name": "forever-auras",
       "source": "./plugins/forever-auras",
       "description": "Generate ForeverAuras (WoW: Forever) auras from a natural-language request and install them into the game through the bundled FABridge addon: /forever-auras:aura <request>.",
-      "version": "0.1.1"
+      "version": "0.1.2"
     }
   ]
 }

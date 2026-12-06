@@ -1,4 +1,4 @@
 #!/bin/sh
 set -eu
 PLUGIN_ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
-exec uv run --project "$PLUGIN_ROOT" python -m forever_auras "$@"
+exec uv run --project "$PLUGIN_ROOT/skills/aura" python -m forever_auras "$@"
