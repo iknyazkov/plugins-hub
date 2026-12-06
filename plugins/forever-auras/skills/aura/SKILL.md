@@ -9,9 +9,6 @@ description: >-
   "WeakAuras" never appear. Also use it to edit, export or delete auras this plugin made, and
   to inspect or rebuild a pasted !WA:2! import string.
 compatibility: "Requires uv, macOS, and World of Warcraft: Forever with ForeverAuras >= 1.4.33 installed. First use copies the FABridge addon into the game folder (needs the user's OK) and a game restart."
-metadata:
-  author: fivecoil
-  version: "0.1.0"
 ---
 
 # Aura
@@ -45,7 +42,7 @@ lists the exact enums of the installed version.
 
 ## Before the first aura
 
-Run `forever-auras status`. If `bridge_installed` is `false`, ask the user for permission to
+Run `forever-auras status`. If `addon_installed` is `false`, ask the user for permission to
 add an addon folder to their game directory (quote `game_dir`), then run `forever-auras setup`
 (or `forever-auras setup --game-dir PATH` when the game lives elsewhere). After the first
 `setup` the game must be **restarted once**; later auras only need `/reload`.

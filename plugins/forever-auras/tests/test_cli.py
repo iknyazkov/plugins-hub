@@ -83,7 +83,7 @@ def test_full_flow(env: dict[str, Path], capsys: pytest.CaptureFixture[str]) -> 
     assert code == 0 and payload["spec"]["display"] == {"y": -200}
 
     code, payload, _ = _run(capsys, "status")
-    assert code == 0 and payload["bridge_installed"] is True and payload["auras"] == ["Ice Barrier"]
+    assert code == 0 and payload["addon_installed"] is True and payload["auras"] == ["Ice Barrier"]
 
     code, payload, _ = _run(capsys, "delete", "Ice Barrier")
     assert code == 0 and not data_file.exists()

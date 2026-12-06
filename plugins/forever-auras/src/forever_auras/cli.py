@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from . import bridge, builder, defaults, registry, specs
+from . import addon, builder, defaults, registry, specs
 from .builder import BuildResult
 from .registry import AuraRecord
 from .specs import SpecError
@@ -84,12 +84,12 @@ def _envelope(result: BuildResult) -> Table:
 def cmd_setup(args: argparse.Namespace) -> int:
     game_dir = registry.resolve_game_dir(args.game_dir)
     reg = registry.load_registry()
-    result = bridge.install(game_dir, reg)
+    result = addon.install(game_dir, reg)
     registry.save_config(registry.Config(game_dir=game_dir))
     _emit(
         {
             "game_dir": str(game_dir),
-            "bridge_dir": str(result.path),
+            "addon_dir": str(result.path),
             "core_updated": result.core_updated,
             "toc_written": result.toc_written,
             "changed": result.changed,
@@ -119,14 +119,14 @@ def _describe(result: BuildResult, record: AuraRecord, path: Path, game_dir: Pat
         "file": str(path),
         "hash": record.hash,
         "warnings": result.warnings,
-        "bridge_installed": bridge.is_installed(game_dir),
-        "next": "/reload" if bridge.is_installed(game_dir) else "run `forever-auras setup` first",
+        "addon_installed": addon.is_installed(game_dir),
+        "next": "/reload" if addon.is_installed(game_dir) else "run `forever-auras setup` first",
     }
 
 
 def cmd_build(args: argparse.Namespace) -> int:
     game_dir = registry.resolve_game_dir(args.game_dir)
-    if not bridge.is_installed(game_dir):
+    if not addon.is_installed(game_dir):
         raise CliError("FABridge is not installed in the game; run `forever-auras setup` first")
     reg = registry.load_registry()
     built: list[Table] = []
@@ -137,8 +137,8 @@ def cmd_build(args: argparse.Namespace) -> int:
         stem = registry.choose_file_stem(
             result.display["id"], reg, previous.file if previous else None
         )
-        digest = bridge.content_hash(result)
-        path = bridge.write_aura(game_dir, stem, result, digest)
+        digest = addon.content_hash(result)
+        path = addon.write_aura(game_dir, stem, result, digest)
         record = registry.record_for(result, spec, stem, digest, previous)
         reg.put(record)
         summary = _describe(result, record, path, game_dir)
@@ -146,7 +146,7 @@ def cmd_build(args: argparse.Namespace) -> int:
         summary["changed"] = previous is None or previous.hash != digest
         built.append(summary)
     reg.save()
-    bridge.write_toc(game_dir, reg)
+    addon.write_toc(game_dir, reg)
     _emit(built if len(built) > 1 else built[0])
     return EXIT_OK
 
@@ -210,10 +210,10 @@ def cmd_delete(args: argparse.Namespace) -> int:
         record = reg.remove(aura_id)
         if record is None:
             raise CliError(f"unknown aura id {aura_id!r}; see `forever-auras list`")
-        bridge.remove_aura(game_dir, record.file)
+        addon.remove_aura(game_dir, record.file)
         removed.append({"id": aura_id, "file": record.file})
     reg.save()
-    bridge.write_toc(game_dir, reg)
+    addon.write_toc(game_dir, reg)
     _emit({"deleted": removed, "next": "/reload"})
     return EXIT_OK
 
@@ -270,9 +270,9 @@ def cmd_status(args: argparse.Namespace) -> int:
     try:
         game_dir = registry.resolve_game_dir(args.game_dir)
         payload["game_dir"] = str(game_dir)
-        payload["bridge_installed"] = bridge.is_installed(game_dir)
-        payload["bridge_dir"] = str(bridge.addon_dir(game_dir))
-        payload["bridge_files"] = bridge.list_installed_auras(game_dir)
+        payload["addon_installed"] = addon.is_installed(game_dir)
+        payload["addon_dir"] = str(addon.addon_dir(game_dir))
+        payload["addon_files"] = addon.list_installed_auras(game_dir)
     except registry.RegistryError as exc:
         payload["game_dir_error"] = str(exc)
     reg = registry.load_registry()
@@ -420,7 +420,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("id", help="aura id (name shown in /fa)")
     p.set_defaults(func=cmd_show)
 
-    p = sub.add_parser("status", help="show paths, bridge state and seed info")
+    p = sub.add_parser("status", help="show paths, addon state and seed info")
     add_game_dir(p)
     p.set_defaults(func=cmd_status)
 
@@ -450,7 +450,7 @@ def main(argv: list[str] | None = None) -> int:
         return int(func(args))
     except CliError as exc:
         return _fail(str(exc))
-    except (SpecError, registry.RegistryError, bridge.BridgeError) as exc:
+    except (SpecError, registry.RegistryError, addon.AddonError) as exc:
         return _fail(str(exc))
     except FileNotFoundError as exc:
         return _fail(f"file not found: {exc.filename}")
